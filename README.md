@@ -1,70 +1,151 @@
-# Getting Started with Create React App
+# Student Document Converter
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern React application for converting study materials to Hindi and Marathi using Google's Gemini AI. Perfect for students who want to understand their notes in their preferred language.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Multiple File Upload**: Upload single or multiple files (.txt, .pdf, .docx, .doc, .rtf, .md) for batch processing
+- **Multilingual Translation**: Translate text to English, Hindi, and Marathi with high-quality AI translation
+- **Study Material Analysis**: Get detailed analysis of your study materials including summaries and key points
+- **Text Summarization**: Generate concise summaries of your notes and documents
+- **Key Points Extraction**: Extract important concepts, definitions, and topics from your study materials
+- **Batch Processing**: Process multiple files simultaneously with individual results
+- **Download Results**: Download your converted study materials in Hindi and Marathi for offline study
+- **Student-Friendly UI**: Clean, simple interface designed for students
 
-### `npm start`
+## Getting Started
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Prerequisites
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Node.js (version 14 or higher)
+- npm or yarn
 
-### `npm test`
+### Installation
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd ai
+```
 
-### `npm run build`
+2. Install dependencies:
+```bash
+npm install
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+3. Set up environment variables:
+Create a `.env` file in the root directory and add your Gemini API key:
+```
+REACT_APP_GEMINI_API_KEY=your_api_key_here
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+4. Start the development server:
+```bash
+npm start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The application will open in your browser at `http://localhost:3000`.
 
-### `npm run eject`
+## Usage
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. **Upload Study Materials**: Click on the upload area and select your study files (.txt, .pdf, .docx, .doc, .rtf, .md)
+2. **Automatic Processing**: The AI will analyze your documents and convert them to Hindi and Marathi
+3. **View Results**: See your original documents, Hindi translations, Marathi translations, summaries, and key points
+4. **Download for Study**: Download your converted study materials for offline study
+5. **Batch Processing**: Upload multiple files at once for efficient processing
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## API Configuration
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+The application uses Google's Gemini AI API. Make sure to:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. Get an API key from Google AI Studio
+2. Set the `REACT_APP_GEMINI_API_KEY` environment variable
+3. Ensure your API key has the necessary permissions
 
-## Learn More
+## Project Structure
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```
+src/
+├── api/
+│   └── geminiService.js      # Gemini AI API integration
+├── components/
+│   ├── FileUpload.jsx        # File upload component
+│   ├── Loader.jsx           # Loading animation
+│   ├── EntityList.jsx       # Entity display component
+│   ├── SummaryCard.jsx      # Summary display component
+│   └── TranslationOutput.jsx # Translation display component
+├── pages/
+│   └── Home.jsx             # Main application page
+├── styles/
+│   └── custom.css          # Custom styling
+├── utils/
+│   ├── fileHelper.js       # File processing utilities
+│   └── ocrHelper.js        # OCR utilities (disabled)
+└── App.js                  # Main app component
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Technologies Used
 
-### Code Splitting
+- **React 19**: Modern React with hooks
+- **CSS3**: Custom styling with modern design patterns
+- **Google Gemini AI**: For text processing and analysis
+- **File API**: For file upload and processing
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Features in Detail
 
-### Analyzing the Bundle Size
+### Text Analysis
+- Language detection
+- Word count and text length
+- Key topics and themes
+- Sentiment analysis
+- Text complexity assessment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Translation
+- High-quality translation to Hindi
+- Preserves original formatting
+- Context-aware translation
 
-### Making a Progressive Web App
+### Summarization
+- Concise summaries
+- Key point extraction
+- Maintains important information
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Entity Extraction
+- Names and people
+- Places and locations
+- Organizations
+- Dates and times
+- Other key information
 
-### Advanced Configuration
+## Development
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Available Scripts
 
-### Deployment
+- `npm start`: Start development server
+- `npm build`: Build for production
+- `npm test`: Run tests
+- `npm eject`: Eject from Create React App
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Building for Production
 
-### `npm run build` fails to minify
+```bash
+npm run build
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This creates an optimized production build in the `build` folder.
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
+
+## Support
+
+For issues and questions, please create an issue in the repository.

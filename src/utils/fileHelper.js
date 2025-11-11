@@ -498,18 +498,34 @@ export const readImageFile = async (file) => {
   }
 };
 
+// Import the Python document converter service
+let DocumentConverterService = null;
+try {
+  DocumentConverterService = require('../../documentConverterService');
+} catch (error) {
+  console.log('Python document converter not available, using fallback methods');
+}
+
+// Enhanced file processing with Python backend support
 export const extractTextFromFile = async (file) => {
   console.log('Processing file:', file.name, 'Type:', file.type, 'Size:', file.size);
   
   try {
+    // For PDF and Word documents, try Python backend first
+    if (isType(file, [".pdf", ".docx", ".doc"]) && DocumentConverterService) {
+      console.log('Using Python backend for enhanced processing:', file.name);
+      return await processWithPythonBackend(file);
+    }
+    
+    // Fallback to existing methods
     if (isType(file, [".txt"])) {
       console.log('Processing as TXT file');
       return await readTxtFile(file);
     } else if (isType(file, [".pdf"])) {
-      console.log('Processing as PDF file');
+      console.log('Processing as PDF file (fallback method)');
       return await readPdfFile(file);
     } else if (isType(file, [".docx", ".doc"])) {
-      console.log('Processing as DOCX/DOC file');
+      console.log('Processing as DOCX/DOC file (fallback method)');
       return await readDocxFile(file);
     } else if (isType(file, [".rtf"])) {
       console.log('Processing as RTF file');
@@ -534,6 +550,71 @@ export const extractTextFromFile = async (file) => {
     console.error('Error processing file:', file.name, error);
     return `Error processing ${file.name}: ${error.message}. Please try converting to a different format.`;
   }
+};
+
+// Process file using Python backend
+const processWithPythonBackend = async (file) => {
+  try {
+    const converter = new DocumentConverterService();
+    
+    // Save file temporarily for Python processing
+    const tempFilePath = await saveFileTemporarily(file);
+    
+    // Convert using Python backend
+    const result = await converter.convertDocument(tempFilePath);
+    
+    // Clean up temporary file
+    await cleanupTempFile(tempFilePath);
+    
+    if (result.success) {
+      console.log(`Python backend conversion successful: ${result.text_length} characters`);
+      return result.text_content;
+    } else {
+      console.warn(`Python backend conversion failed: ${result.error}, falling back to JavaScript method`);
+      // Fallback to existing method
+      if (isType(file, [".pdf"])) {
+        return await readPdfFile(file);
+      } else if (isType(file, [".docx", ".doc"])) {
+        return await readDocxFile(file);
+      }
+    }
+  } catch (error) {
+    console.error('Python backend processing failed:', error);
+    // Fallback to existing method
+    if (isType(file, [".pdf"])) {
+      return await readPdfFile(file);
+    } else if (isType(file, [".docx", ".doc"])) {
+      return await readDocxFile(file);
+    }
+  }
+};
+
+// Save file temporarily for Python processing
+const saveFileTemporarily = async (file) => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        // Create a temporary file path
+        const tempPath = `temp_${Date.now()}_${file.name}`;
+        
+        // In a real implementation, you would save to a temporary directory
+        // For now, we'll use the file object directly
+        resolve(file);
+      } catch (error) {
+        reject(error);
+      }
+    };
+    reader.onerror = reject;
+    reader.readAsArrayBuffer(file);
+  });
+};
+
+// Clean up temporary file
+const cleanupTempFile = async (filePath) => {
+  // In a real implementation, you would delete the temporary file
+  // For now, we'll just log the cleanup
+  console.log('Cleaning up temporary file:', filePath);
 };
 
 

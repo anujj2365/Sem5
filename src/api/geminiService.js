@@ -1,7 +1,7 @@
 
 
 // Get API key from environment or use fallback
-const GEMINI_API_KEY = "AIzaSyCU8s5CZ3yjR6t5a2iMDm7vFXc1fexnTmM";
+const GEMINI_API_KEY = "AIzaSyAEnzgOYhohv0i8BxhgOM5pdiIbaQIglik";
 const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent";
 
 // Debug API key loading

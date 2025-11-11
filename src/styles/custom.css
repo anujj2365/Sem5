@@ -680,6 +680,8 @@ body {
 .upload-icon-container {
   position: relative;
   margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
 }
 
 .upload-icon {

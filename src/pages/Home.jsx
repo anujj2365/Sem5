@@ -2,7 +2,7 @@ import { useState } from "react";
 import FileUpload from "../components/FileUpload";
 import Loader from "../components/Loader";
 import MultilingualOutput from "../components/MultilingualOutput";
-import { translateText, summarizeText, extractEntities, analyzeImage, testApiConnection } from "../api/geminiService";
+import { translateText, summarizeText, extractEntities, analyzeImage, testApiConnection, resetQuotaState } from "../api/geminiService";
 
 export default function Home() {
   const [sourceText, setSourceText] = useState("");
@@ -20,7 +20,7 @@ export default function Home() {
     try {
       const result = await testApiConnection();
       if (result.success) {
-        setApiStatus("✅ API connection successful!");
+        setApiStatus(`✅ API connection successful! Using API key ending in: ${result.apiKeySuffix || '****'}`);
       } else if (result.quotaExceeded) {
         setApiStatus(`⚠️ API quota exceeded. Using fallback mode. ${result.error}`);
       } else {
@@ -29,6 +29,11 @@ export default function Home() {
     } catch (error) {
       setApiStatus(`❌ API test error: ${error.message}`);
     }
+  };
+
+  const handleResetQuota = () => {
+    resetQuotaState();
+    setApiStatus("🔄 Quota state has been reset. Try testing the API connection again.");
   };
 
   const process = async (text) => {
@@ -278,9 +283,18 @@ export default function Home() {
         <div className="api-test-section">
           <div className="api-test-header">
             <h3 className="api-test-title">API Connection Test</h3>
-            <button className="api-test-button" onClick={testApi}>
-              Test API Connection
-            </button>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              <button className="api-test-button" onClick={testApi}>
+                Test API Connection
+              </button>
+              <button 
+                className="api-test-button" 
+                onClick={handleResetQuota}
+                style={{ backgroundColor: '#ff6b6b' }}
+              >
+                Reset Quota State
+              </button>
+            </div>
           </div>
           {apiStatus && (
             <div className="api-status">

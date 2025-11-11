@@ -113,10 +113,7 @@ export default function FileUpload({ onTextReady, onMultipleFilesReady }) {
         <label htmlFor="file-input" className="upload-content">
           <div className="upload-text">
             <p className="upload-main-text">
-              Upload your documents
-            </p>
-            <p className="upload-sub-text">
-              Click to select files (.txt, .pdf, .docx, .doc, .rtf, .md, .jpg, .png) - Enhanced PDF, DOCX & Image analysis support
+              Upload any image or text file
             </p>
           </div>
           {/* Modern upload icon */}
